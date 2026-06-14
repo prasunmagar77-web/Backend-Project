@@ -1,0 +1,11 @@
+const express = require("express");
+const cookieParser = require("cookie-parser");
+const authRouter = require("../src/ROUTES/user.routes");
+const app = express();
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.use("/api/auth",authRouter);  // ---> pre-fix
+
+module.exports = app;
